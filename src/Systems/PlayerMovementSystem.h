@@ -27,14 +27,15 @@ class PlayerMovementSystem : public System {
     void movePlayer(KeyPressedEvent& event) {
             for (auto entity : getSystemEntities()) {
                 if (entity.hasTag("player")) {
-                    entity.getComponent<MoveableComponent>().player_moving_ = false;
+                    if (entity.getComponent<MoveableComponent>().allowed_to_move_) {
+                        entity.getComponent<MoveableComponent>().player_moving_ = false;
 
-                    if (IsKeyDown(KEY_D)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().right_ = true; entity.getComponent<MoveableComponent>().direction_ = 3;}
-                    if (IsKeyDown(KEY_A)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().left_ = true; entity.getComponent<MoveableComponent>().direction_ = 2;}
-                    if (IsKeyDown(KEY_W)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().up_ = true; entity.getComponent<MoveableComponent>().direction_ = 1;}
-                    if (IsKeyDown(KEY_S)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().down_ = true; entity.getComponent<MoveableComponent>().direction_ = 0;}
+                        if (IsKeyDown(KEY_D)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().right_ = true; entity.getComponent<MoveableComponent>().direction_ = 3;}
+                        if (IsKeyDown(KEY_A)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().left_ = true; entity.getComponent<MoveableComponent>().direction_ = 2;}
+                        if (IsKeyDown(KEY_W)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().up_ = true; entity.getComponent<MoveableComponent>().direction_ = 1;}
+                        if (IsKeyDown(KEY_S)) {entity.getComponent<MoveableComponent>().player_moving_ = true; entity.getComponent<MoveableComponent>().down_ = true; entity.getComponent<MoveableComponent>().direction_ = 0;}
 
-                    if (entity.getComponent<MoveableComponent>().player_moving_ == true) {
+                        if (entity.getComponent<MoveableComponent>().player_moving_ == true) {
                             if (entity.getComponent<MoveableComponent>().right_) {
                                 entity.getComponent<TransformComponent>().position_.x = entity.getComponent<TransformComponent>().position_.x + entity.getComponent<MoveableComponent>().speed_ * GetFrameTime();
                                 entity.getComponent<MoveableComponent>().right_ = false;
@@ -51,6 +52,7 @@ class PlayerMovementSystem : public System {
                                 entity.getComponent<TransformComponent>().position_.y = entity.getComponent<TransformComponent>().position_.y + entity.getComponent<MoveableComponent>().speed_ * GetFrameTime();
                                 entity.getComponent<MoveableComponent>().down_ = false;
                             }
+                        }
                     }
                     break;
                 }

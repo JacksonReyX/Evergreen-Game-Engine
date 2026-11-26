@@ -129,6 +129,7 @@ void Game::processInput()
 {
 	if (key != 0) {
 		event_bus_->emitEvent<KeyPressedEvent>(key);
+		
 	}
 
 	if (IsKeyDown(KEY_W)) {
@@ -143,12 +144,6 @@ void Game::processInput()
 	else if (IsKeyDown(KEY_S)) {
 		event_bus_->emitEvent<KeyPressedEvent>(key);
 	}
-
-
-
-
-
-
 }
 
 void Game::setup()
@@ -225,6 +220,7 @@ void Game::update()
 	//registry_->getSystem<PlayerMovementSystem>().movePlayer();
 
 	registry_->getSystem<AnimationSystem>().update();
+	//This checks collisions and fires a collision event for the resolution function to handle
 	registry_->getSystem<CollisionResolutionSystem>().update(event_bus_);
 	registry_->getSystem<CameraSystem>().followPlayerUpdate(&camera);
 	registry_->getSystem<CameraSystem>().testCameraZoom(&camera);

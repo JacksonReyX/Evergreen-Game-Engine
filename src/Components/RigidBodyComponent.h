@@ -4,13 +4,13 @@
 
 struct RigidBodyComponent
 {
-	sf::Vector2f velocity_;
+	raylib::Vector2 velocity_;
 	bool is_static_;
 	float e_; // bounciness
-	float mass_;
+	float mass_; //weight
 	float inv_mass_;
 
-	RigidBodyComponent(sf::Vector2f velocity = sf::Vector2f(0.f, 0.f), bool is_static = false, float mass = 1, float e = 0)
+	RigidBodyComponent(raylib::Vector2 velocity = raylib::Vector2(0.f, 0.f), bool is_static = false, float mass = 1, float e = 0)
 		: velocity_(velocity),
 		  is_static_(is_static),
 		  e_(e),

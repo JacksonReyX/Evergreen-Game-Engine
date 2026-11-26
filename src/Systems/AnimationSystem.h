@@ -24,6 +24,7 @@ public:
 		// Loop all entities that the system is interested in
 		for (auto entity : getSystemEntities())
 		{
+
 			auto& animation = entity.getComponent<AnimationComponent>();
 			auto& sprite = entity.getComponent<SpriteComponent>();
 
@@ -32,7 +33,7 @@ public:
 				continue;
 			}
 
-			if (entity.hasComponent<MoveableComponent>()) {
+			if (entity.hasComponent<MoveableComponent>() && entity.getComponent<MoveableComponent>().allowed_to_move_) {
 
 				auto& moveable = entity.getComponent<MoveableComponent>();
 				if (moveable.player_moving_) {

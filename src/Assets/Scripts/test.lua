@@ -78,6 +78,17 @@ Level = {
 					height = 20,
 					x = 14,
 					y = 10
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = false,
+					mass = 1.0,
+					bounce = 0.5
 				}
 			}
 		},
@@ -115,6 +126,26 @@ Level = {
 					height = 20,
 					x = 0,
 					y = 10
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
+				interactable = {
+					width = 45,
+					height = 45,
+					x = 0,
+					y = 10
+				},
+
+				textBox = {
+					file = Assets/TextFiles/moo.txt
 				}
 			}
 		},
@@ -147,6 +178,15 @@ Level = {
 					speed_rate = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 20,
@@ -176,6 +216,14 @@ Level = {
 					src_rect_x = 0,
 					src_rect_y = 16
 				},
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
 
 				animation = {
 					num_frames = 4,
@@ -203,6 +251,15 @@ Level = {
 					rotation = 0.0, -- degrees
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true,
+				},
+
 				sprite = {
 					texture_asset_id = "chicken",
 					width = 16,
@@ -219,6 +276,15 @@ Level = {
 					num_rows = 2,
 					loop = true,
 					speed_rate = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -254,6 +320,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 64,
@@ -282,6 +357,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 16,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -314,6 +398,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 32,
@@ -342,6 +435,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 16,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -374,6 +476,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 32,
@@ -402,6 +513,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 16,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -434,6 +554,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 32,
@@ -462,6 +591,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 16,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -494,6 +632,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 32,
 					height = 32,
@@ -521,6 +668,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 0,
 					src_rect_y = 48
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -772,6 +928,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 48,
 					height = 48,
@@ -788,6 +953,15 @@ Level = {
 					scale = { x = 1.0, y = 1.0 },
 					size = { x = 16, y = 16 },
 					rotation = 90.0, -- degrees
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				sprite = {
@@ -830,6 +1004,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 16,
 					height = 16,
@@ -857,6 +1040,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 0,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -888,6 +1080,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 16,
 					height = 16,
@@ -915,6 +1116,15 @@ Level = {
 					fixed = false,
 					src_rect_x = 0,
 					src_rect_y = 0
+				},
+
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
 				},
 
 				boxcollider = {
@@ -946,6 +1156,15 @@ Level = {
 					src_rect_y = 0
 				},
 
+				rigidbody = {
+					velocity = {
+						x = 2,
+						y = 4
+					},
+
+					is_static = true
+				},
+
 				boxcollider = {
 					width = 16,
 					height = 16,
@@ -959,7 +1178,6 @@ Level = {
 
 
 	}
-
 
 }
 

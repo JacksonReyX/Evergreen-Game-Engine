@@ -3,6 +3,7 @@
 #include "../ECS/ECS.h"
 #include "../Components/SpriteComponent.h"
 #include "../Components/TransformComponent.h"
+#include "../Components/InteractableComponent.h"
 #include "../AssetStore/AssetStore.h"
 #import "raylib.h"
 #include "raylib-cpp.hpp"
@@ -59,8 +60,12 @@ public:
 				destination_rect.height = sprite.size_.y * transform.scale_.y;
 
 				 DrawTexturePro(*texture, source_rect, destination_rect, raylib::Vector2(0.f, 0.f), transform.rotation_, raylib::Color::RayWhite());
+
 				if (entity.hasComponent<BoxColliderComponent>()) {
 					DrawRectangleLines(destination_rect.x + entity.getComponent<BoxColliderComponent>().offset_.x, destination_rect.y + entity.getComponent<BoxColliderComponent>().offset_.y, entity.getComponent<BoxColliderComponent>().size_.x, entity.getComponent<BoxColliderComponent>().size_.y, raylib::Color::Red());
+				}
+				if (entity.hasComponent<InteractableComponent>()) {
+					DrawRectangleLines(destination_rect.x + entity.getComponent<InteractableComponent>().offset_.x, destination_rect.y + entity.getComponent<InteractableComponent>().offset_.y, entity.getComponent<InteractableComponent>().size_.x, entity.getComponent<InteractableComponent>().size_.y, raylib::Color::Blue());
 				}
 			}
 		}

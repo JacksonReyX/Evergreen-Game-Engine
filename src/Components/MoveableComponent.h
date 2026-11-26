@@ -12,12 +12,13 @@ struct MoveableComponent
     bool up_;
     bool player_moving_;
     int direction_;
+    bool allowed_to_move_;
 
 
     MoveableComponent(
         int speed = 2
         )
-    : speed_(speed), right_(false), left_(false), down_(false), up_(false)
+    : speed_(speed), right_(false), left_(false), down_(false), up_(false), allowed_to_move_(true)
     {
 
     }

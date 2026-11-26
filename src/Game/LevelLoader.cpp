@@ -20,7 +20,7 @@
 
 #include <sol.hpp>
 
-
+#include "Components/InteractableComponent.h"
 
 
 void LevelLoader::load(sol::state& lua, std::unique_ptr<Registry>& registry, std::unique_ptr<AssetStore>& asset_store, Game& game, const std::string& config_file)
@@ -239,6 +239,7 @@ void LevelLoader::load(sol::state& lua, std::unique_ptr<Registry>& registry, std
 			    //checking if this value equals 49 is the same as checking if it is equal to 01 in the map file
 			    if (collider_column_digit == 49) {
 			        tile.addComponent<BoxColliderComponent>(raylib::Vector2(tile_size * tile_scale, tile_size * tile_scale));
+			        tile.addComponent<RigidBodyComponent>(0, true, 0, 0);
 			        Logger::Log("Box collider added");
 			    }
 
@@ -373,7 +374,7 @@ void LevelLoader::load(sol::state& lua, std::unique_ptr<Registry>& registry, std
                 rigidbody["bounce"].get_or(0.5f);
 
             new_entity.addComponent<RigidBodyComponent>(
-                sf::Vector2f(velocity_x, velocity_y),
+                raylib::Vector2(velocity_x, velocity_y),
                 is_static,
                 mass,
                 bounce
@@ -697,6 +698,32 @@ void LevelLoader::load(sol::state& lua, std::unique_ptr<Registry>& registry, std
             new_entity.addComponent<MoveableComponent>(speed);
         }
 
+        /////////////////////////////////////////////////////////////
+        // Interactable Component
+        /////////////////////////////////////////////////////////////
+        sol::optional<sol::table> interactable_opt =
+            components["interactable"];
+
+        if (interactable_opt != sol::nullopt)
+        {
+            sol::table interactable =
+                interactable_opt.value();
+
+            float width =
+                interactable["width"].get_or(0.0f);
+
+            float height =
+                interactable["height"].get_or(0.0f);
+
+            float x = interactable["x"].get_or(0.0f);
+
+            float y = interactable["y"].get_or(0.0f);
+
+            new_entity.addComponent<InteractableComponent>(
+                raylib::Vector2(width, height),
+                raylib::Vector2(x, y)
+            );
+        }
 
         /////////////////////////////////////////////////////////////
         // Projectile Emitter

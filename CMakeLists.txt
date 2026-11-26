@@ -172,6 +172,10 @@ add_executable(engine
         src/Systems/collisionResolutionSystem.h
         src/Systems/DashSystem.h
         src/Events/PlayerMoveEvent.h
+        src/Events/openTextBoxEvent.h
+        src/Components/TextComponent.h
+        src/Systems/TextInteractionSystem.h
+        src/Components/InteractableComponent.h
 )
 
 target_include_directories(engine PRIVATE
