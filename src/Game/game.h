@@ -7,6 +7,7 @@
 #include <sol.hpp>
 #include <raylib.h>
 #include "raylib-cpp.hpp"
+#include "GameStateManager.h"
 
 const int FPS = 30;
 const float kGravity = 9.8f;
@@ -66,6 +67,8 @@ public:
 	unsigned int map_height_;
 	bool gravity;
 	bool show_colliders;
+	GameState game_state_;
+
 
 	// Throws away every entity and loads the current level again from its
 	// Lua file. Safe to call from inside a system: it takes effect next frame.

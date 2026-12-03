@@ -17,6 +17,7 @@
 #include "../Components/HealthComponent.h"
 #include "../Components/TextLabelComponent.h"
 #include "Components/MoveableComponent.h"
+#include "Components/TextComponent.h"
 
 #include <sol.hpp>
 
@@ -723,6 +724,20 @@ void LevelLoader::load(sol::state& lua, std::unique_ptr<Registry>& registry, std
                 raylib::Vector2(width, height),
                 raylib::Vector2(x, y)
             );
+        }
+
+        /////////////////////////////////////////////////////////////
+        // Textbox Component
+        /////////////////////////////////////////////////////////////
+        sol::optional<sol::table> textbox_opt =
+        components["textbox"];
+
+        if (textbox_opt != sol::nullopt)
+        {
+            sol::table textbox = textbox_opt.value();
+            std::string filePath = textbox["filePath"];
+            int numOfLines = textbox["numOfLines"].get_or(0);
+            new_entity.addComponent<TextComponent>(filePath, numOfLines);
         }
 
         /////////////////////////////////////////////////////////////

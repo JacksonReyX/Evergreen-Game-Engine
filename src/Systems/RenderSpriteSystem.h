@@ -23,7 +23,7 @@ public:
 		requiredComponent<SpriteComponent>();
 	}
 
-	void update(std::unique_ptr<AssetStore>& assetStore, raylib::Camera2D& camera, raylib::Texture2D* texture)
+	void update(std::unique_ptr<AssetStore>& assetStore)
 	{
 		for (auto entity : getSystemEntities())
 		{

@@ -39,6 +39,8 @@
 //#include "imgui-SFML.h"
 #import "raylib.h"
 #include "raylib-cpp.hpp"
+#include "Systems/TextInteractionSystem.h"
+
 
 Game::Game()
 {
@@ -57,9 +59,8 @@ Game::Game()
 	registry_ = std::make_unique<Registry>();
 	event_bus_ = std::make_unique<EventBus>();
 	asset_store_ = std::make_unique<AssetStore>();
-
 	key = 0;
-
+	game_state_ = GameMode;
 
 	Logger::Log("Game constructor called!");
 }
@@ -172,6 +173,7 @@ void Game::loadLevel()
 	registry_->addSystem<CameraSystem>();
 	registry_->addSystem<AnimationSystem>();
 	registry_->addSystem<CollisionResolutionSystem>();
+	registry_->addSystem<TextInteractionSystem>();
 	// registry_->addSystem<RenderShapeSystem>();
 	// registry_->addSystem<ColliderSystem>();
 	// registry_->addSystem<DamageSystem>();
@@ -204,7 +206,11 @@ void Game::update()
 	}
 
 	// Perform the subscription of the events for all systems
-	registry_->getSystem<PlayerMovementSystem>().subscribeToEvents(event_bus_);
+	if (game_state_ == GameMode) {
+		registry_->getSystem<PlayerMovementSystem>().subscribeToEvents(event_bus_);
+		registry_->getSystem<TextInteractionSystem>().subscribeToEvents(&game_state_);
+		registry_->getSystem<AnimationSystem>().update();
+	}
 	registry_->getSystem<CollisionResolutionSystem>().subscribeToEvents(event_bus_);
 	// Update the registry to process the entities that are waiting to be created/deleted
 	registry_->update();
@@ -219,11 +225,14 @@ void Game::update()
 	// ImGui::SFML::Update(window_, elapse_time);
 	//registry_->getSystem<PlayerMovementSystem>().movePlayer();
 
-	registry_->getSystem<AnimationSystem>().update();
+
+
 	//This checks collisions and fires a collision event for the resolution function to handle
 	registry_->getSystem<CollisionResolutionSystem>().update(event_bus_);
 	registry_->getSystem<CameraSystem>().followPlayerUpdate(&camera);
 	registry_->getSystem<CameraSystem>().testCameraZoom(&camera);
+
+
 }
 void Game::render()
 {
@@ -233,9 +242,11 @@ void Game::render()
 
 	//Invoke all systems that need to render
 	// Sprites first so the tilemap and artwork sit behind the primitives
-	registry_->getSystem<RenderSpriteSystem>().update(asset_store_, camera, &texture);
+	registry_->getSystem<RenderSpriteSystem>().update(asset_store_);
 	registry_->getSystem<CollisionResolutionSystem>().DrawCollisionRectangles();
-
+	if (game_state_ == Text) {
+		registry_->getSystem<TextInteractionSystem>().renderTextBox(&camera);
+	}
 
 	// registry_->getSystem<RenderShapeSystem>().update(&window_, camera);
 	// if (show_colliders)

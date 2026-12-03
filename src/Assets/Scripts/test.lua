@@ -144,8 +144,9 @@ Level = {
 					y = 10
 				},
 
-				textBox = {
-					file = Assets/TextFiles/moo.txt
+				textbox = {
+					filePath = "Assets/TextFiles/moo.txt",
+					numOfLines = 6
 				}
 			}
 		},

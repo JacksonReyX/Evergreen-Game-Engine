@@ -9,7 +9,8 @@ class KeyPressedEvent : public Event {
 public:
 
     int pressed_key_;
+    GameState* gameState_;
 
-    KeyPressedEvent(int pressed_key) : pressed_key_(pressed_key) {}
+    KeyPressedEvent(int pressed_key, GameState* gameState) : pressed_key_(pressed_key), gameState_(gameState) {}
 };
 

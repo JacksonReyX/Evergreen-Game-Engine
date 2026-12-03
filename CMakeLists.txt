@@ -176,6 +176,7 @@ add_executable(engine
         src/Components/TextComponent.h
         src/Systems/TextInteractionSystem.h
         src/Components/InteractableComponent.h
+        src/Game/GameStateManager.h
 )
 
 target_include_directories(engine PRIVATE
