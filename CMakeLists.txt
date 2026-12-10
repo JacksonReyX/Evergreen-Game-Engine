@@ -169,7 +169,7 @@ add_executable(engine
         src/Systems/playerMovementSystem.h
         src/Components/MoveableComponent.h
         src/Systems/CameraSystem.h
-        src/Systems/collisionResolutionSystem.h
+        src/Systems/collisionSystem.h
         src/Systems/DashSystem.h
         src/Events/PlayerMoveEvent.h
         src/Events/openTextBoxEvent.h
@@ -177,6 +177,7 @@ add_executable(engine
         src/Systems/TextInteractionSystem.h
         src/Components/InteractableComponent.h
         src/Game/GameStateManager.h
+        src/Events/InteractionCollisionEvent.h
 )
 
 target_include_directories(engine PRIVATE

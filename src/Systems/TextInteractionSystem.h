@@ -25,9 +25,11 @@ class TextInteractionSystem : public System {
     }
 
     //function loops through the text file and changes the current text with the I key
-    void update(KeyPressedEvent& keyPressedEvent) {
-        if (keyPressedEvent.pressed_key_ == KEY_I) {
+    void update(KeyPressedEvent& keyPressedEvent ) {
+        if (GetKeyPressed() == KEY_I) {
+            Logger::Log("Interaction");
             *keyPressedEvent.gameState_ = Text;
+            Logger::Log("Game State Changed: Text Mode");
             for (auto entity : getSystemEntities()) {
                 auto textComponent = entity.getComponent<TextComponent>();
 
@@ -42,6 +44,7 @@ class TextInteractionSystem : public System {
                        Logger::Log("Couldn't open file");
                     }
                     else{
+                        Logger::Log("File opened successfully");
                         // stream the buffer into an output stream
                         std::ostringstream buffer;
                         buffer << file.rdbuf();
@@ -74,7 +77,7 @@ class TextInteractionSystem : public System {
                         entity.getComponent<TextComponent>().lineNum_ = 0;
                         entity.getComponent<TextComponent>().text_ = "";
                         currentText = "";
-                        *gameState = GameMode;
+                        *keyPressedEvent.gameState_ = GameMode;
                     }
                 }
                 break;

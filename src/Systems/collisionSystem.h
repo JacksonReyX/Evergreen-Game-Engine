@@ -9,19 +9,19 @@
 
 
 
-class CollisionResolutionSystem : public System {
+class CollisionSystem : public System {
     public:
-        CollisionResolutionSystem() {
+        CollisionSystem() {
             requiredComponent<BoxColliderComponent>();
             requiredComponent<RigidBodyComponent>();
         }
 
     void subscribeToEvents( std::unique_ptr<EventBus>& event_bus) {
-            event_bus->subscribeToEvent<CollisionEvent>(this, &CollisionResolutionSystem::fixCollisionResolution);
+            event_bus->subscribeToEvent<CollisionEvent>(this, &CollisionSystem::fixCollisionResolution);
         }
 
         //Checks for collision
-        void update(std::unique_ptr<EventBus>& event_bus) {
+        void checkCollisions(std::unique_ptr<EventBus>& event_bus) {
             //gets all entities
             for (auto a : getSystemEntities()) {
                 auto& a_transform = a.getComponent<TransformComponent>();

@@ -18,7 +18,7 @@
 #include "../Systems/PlayerMovementSystem.h"
 #include "../Systems/CameraSystem.h"
 #include "../Systems/AnimationSystem.h"
-#include "../Systems/CollisionResolutionSystem.h"
+#include "../Systems/collisionSystem.h"
 #include "../Systems/DashSystem.h"
 // #include "../Systems/RenderShapeSystem.h"
 // #include "../Systems/ColliderSystem.h"
@@ -128,23 +128,31 @@ void Game::run()
 
 void Game::processInput()
 {
+	key = raylib::Keyboard::GetKeyPressed();
+	//Logger::Log("key: " + std::to_string(key));
 	if (key != 0) {
-		event_bus_->emitEvent<KeyPressedEvent>(key);
-		
+		event_bus_->emitEvent<KeyPressedEvent>(key, &game_state_);
+		Logger::Log("KeyPressedEvent called!: " + std::to_string(key));
 	}
-
-	if (IsKeyDown(KEY_W)) {
-		event_bus_->emitEvent<KeyPressedEvent>(key);
+	else {
+		if (IsKeyDown(KEY_W)) {
+			event_bus_->emitEvent<KeyPressedEvent>(key, &game_state_);
+			Logger::Log("KeyPressedEvent called!: " + std::to_string(key));
+		}
+		else if (IsKeyDown(KEY_A)) {
+			event_bus_->emitEvent<KeyPressedEvent>(key, &game_state_);
+			Logger::Log("KeyPressedEvent called!: " + std::to_string(key));
+		}
+		else if (IsKeyDown(KEY_D)) {
+			event_bus_->emitEvent<KeyPressedEvent>(key, &game_state_);
+			Logger::Log("KeyPressedEvent called!: " + std::to_string(key));
+		}
+		else if (IsKeyDown(KEY_S)) {
+			event_bus_->emitEvent<KeyPressedEvent>(key, &game_state_);
+			Logger::Log("KeyPressedEvent called!: " + std::to_string(key));
+		}
 	}
-	else if (IsKeyDown(KEY_A)) {
-		event_bus_->emitEvent<KeyPressedEvent>(key);
-	}
-	else if (IsKeyDown(KEY_D)) {
-		event_bus_->emitEvent<KeyPressedEvent>(key);
-	}
-	else if (IsKeyDown(KEY_S)) {
-		event_bus_->emitEvent<KeyPressedEvent>(key);
-	}
+	key = 0;
 }
 
 void Game::setup()
@@ -172,7 +180,7 @@ void Game::loadLevel()
 	registry_->addSystem<PlayerMovementSystem>();
 	registry_->addSystem<CameraSystem>();
 	registry_->addSystem<AnimationSystem>();
-	registry_->addSystem<CollisionResolutionSystem>();
+	registry_->addSystem<CollisionSystem>();
 	registry_->addSystem<TextInteractionSystem>();
 	// registry_->addSystem<RenderShapeSystem>();
 	// registry_->addSystem<ColliderSystem>();
@@ -208,10 +216,10 @@ void Game::update()
 	// Perform the subscription of the events for all systems
 	if (game_state_ == GameMode) {
 		registry_->getSystem<PlayerMovementSystem>().subscribeToEvents(event_bus_);
-		registry_->getSystem<TextInteractionSystem>().subscribeToEvents(&game_state_);
+		registry_->getSystem<TextInteractionSystem>().subscribeToEvents(event_bus_);
 		registry_->getSystem<AnimationSystem>().update();
 	}
-	registry_->getSystem<CollisionResolutionSystem>().subscribeToEvents(event_bus_);
+	registry_->getSystem<CollisionSystem>().subscribeToEvents(event_bus_);
 	// Update the registry to process the entities that are waiting to be created/deleted
 	registry_->update();
 
@@ -228,7 +236,7 @@ void Game::update()
 
 
 	//This checks collisions and fires a collision event for the resolution function to handle
-	registry_->getSystem<CollisionResolutionSystem>().update(event_bus_);
+	registry_->getSystem<CollisionSystem>().checkCollisions(event_bus_);
 	registry_->getSystem<CameraSystem>().followPlayerUpdate(&camera);
 	registry_->getSystem<CameraSystem>().testCameraZoom(&camera);
 
@@ -243,7 +251,7 @@ void Game::render()
 	//Invoke all systems that need to render
 	// Sprites first so the tilemap and artwork sit behind the primitives
 	registry_->getSystem<RenderSpriteSystem>().update(asset_store_);
-	registry_->getSystem<CollisionResolutionSystem>().DrawCollisionRectangles();
+	registry_->getSystem<CollisionSystem>().DrawCollisionRectangles();
 	if (game_state_ == Text) {
 		registry_->getSystem<TextInteractionSystem>().renderTextBox(&camera);
 	}
